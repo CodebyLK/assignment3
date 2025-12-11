@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th ="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Index</title>
+    <link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+    <h1>Product List</h1>
+    <table class = "columns">
+        <thead>
+        <tr>
+            <th class = "headers">ID</th>
+            <th class = "headers">Name</th>
+            <th class = "headers">Price</th>
+            <th class = "headers">Stock Status</th>
+            <th class = "headers">Rating</th>
+            <th class = "headers">Description</th>
+            <th class = "headers">Customer Review</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class = "row" th:each= "p : ${products.productList}">
+            <td class = "data"> <a th:href="@{/productDetail(id=${p.id})}" th:text="${p.id}"></a></td>
+            <td class = "data" th:text="${p.name}"></td>
+            <td class = "data" th:text="${p.price}"></td>
+            <td class = "data" th:text="${p.stockStatus}"></td>
+            <td class = "data" th:text="${p.rating}"></td>
+            <td class = "data" th:text="${p.description}"></td>
+            <td class = "data" th:text="${p.customerReview}"></td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>
